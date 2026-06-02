@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradox OS v3.0.4.2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./glitch.css">
+</head>
+<body>
+    <div id="crt-overlay"></div>
+    <div id="scanlines"></div>
+    
+    <canvas id="matrix-canvas"></canvas>
+
+    <div id="system-container">
+        <div id="terminal-wrapper">
+            <div id="output-history">
+                <div class="line sys-msg">PARADOX OS - KERNEL PANIC RECOVERED</div>
+                <div class="line sys-msg">ESTABLISHING CONNECTION TO UNKNOWN HOST...</div>
+                <div class="line sys-msg">CONNECTION SUCCESSFUL.</div>
+                <div class="line sys-msg">TYPE 'help' FOR COMMANDS.</div>
+                <br>
+            </div>
+            
+            <div class="input-line">
+                <span class="prompt">USER@EARTH_NODE:~$ </span>
+                <input type="text" id="terminal-input" autocomplete="off" spellcheck="false" autofocus>
+                <span id="cursor">_</span>
+            </div>
+        </div>
+        
+        <div id="status-panel">
+            <div>SYS. INTEGRITY: <span id="integrity-value">84%</span></div>
+            <div>ENTROPY: <span id="entropy-value">0.02</span></div>
+            <div>STATUS: <span id="status-text" class="glitch-text" data-text="UNSTABLE">UNSTABLE</span></div>
+        </div>
+    </div>
+
+    <!-- Initialization overlay required for Web Audio API interaction policy -->
+    <div id="init-overlay">
+        <button id="btn-init">INITIALIZE NEURAL LINK</button>
+    </div>
+
+    <script src="./engine.js"></script>
+</body>
+</html>

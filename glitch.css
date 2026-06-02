@@ -1,0 +1,274 @@
+:root {
+    --bg-color: #050505;
+    --main-color: #0f0;
+    --glow-color: rgba(0, 255, 0, 0.6);
+    --alert-color: #f00;
+    --alert-glow: rgba(255, 0, 0, 0.8);
+    --font-size: 18px;
+    --crt-curve: 5px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--main-color);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: var(--font-size);
+    overflow: hidden; /* no scrolling in the void */
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    perspective: 1000px;
+}
+
+/* --- INIT OVERLAY --- */
+#init-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s;
+}
+
+#btn-init {
+    background: transparent;
+    border: 2px solid var(--main-color);
+    color: var(--main-color);
+    padding: 15px 30px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 24px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 0 15px var(--glow-color), inset 0 0 15px var(--glow-color);
+    transition: all 0.2s;
+}
+
+#btn-init:hover {
+    background: var(--main-color);
+    color: #000;
+}
+
+/* --- CANVAS BACKGROUND --- */
+#matrix-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0.15;
+}
+
+/* --- CRT EFFECTS --- */
+#crt-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(0,0,0,0.8) 100%);
+    pointer-events: none;
+    z-index: 100;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+}
+
+#scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 99;
+    animation: scroll-scanlines 10s linear infinite;
+}
+
+@keyframes scroll-scanlines {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 400px; }
+}
+
+/* --- TERMINAL & SYSTEM UI --- */
+#system-container {
+    position: relative;
+    z-index: 10;
+    height: 100%;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-shadow: 0 0 5px var(--glow-color);
+    animation: crt-flicker 0.15s infinite;
+}
+
+@keyframes crt-flicker {
+    0% { opacity: 0.95; }
+    50% { opacity: 1; }
+    100% { opacity: 0.98; }
+}
+
+#terminal-wrapper {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-bottom: 20px;
+}
+
+/* Hide scrollbar */
+#terminal-wrapper::-webkit-scrollbar { display: none; }
+
+.line {
+    margin-bottom: 8px;
+    line-height: 1.4;
+    word-break: break-all;
+}
+
+.sys-msg {
+    color: #88ff88;
+}
+
+.ai-msg {
+    color: #ffaa00;
+    text-shadow: 0 0 5px rgba(255, 170, 0, 0.6);
+}
+
+.user-msg {
+    color: var(--main-color);
+}
+
+.error-msg {
+    color: var(--alert-color);
+    text-shadow: 0 0 5px var(--alert-glow);
+}
+
+.input-line {
+    display: flex;
+    align-items: center;
+}
+
+.prompt {
+    margin-right: 10px;
+    white-space: pre;
+}
+
+#terminal-input {
+    background: transparent;
+    border: none;
+    color: transparent;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: var(--font-size);
+    outline: none;
+    width: 1px;
+    opacity: 0;
+}
+
+#cursor {
+    display: inline-block;
+    width: 10px;
+    height: 18px;
+    background-color: var(--main-color);
+    box-shadow: 0 0 8px var(--glow-color);
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* --- STATUS PANEL --- */
+#status-panel {
+    border-top: 1px dashed var(--main-color);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+/* --- GLITCH TEXT EFFECT --- */
+.glitch-text {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch-text::before, .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+}
+
+.glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 red;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 blue;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(23px, 9999px, 86px, 0); }
+    20% { clip: rect(6px, 9999px, 81px, 0); }
+    40% { clip: rect(31px, 9999px, 21px, 0); }
+    60% { clip: rect(98px, 9999px, 47px, 0); }
+    80% { clip: rect(10px, 9999px, 98px, 0); }
+    100% { clip: rect(51px, 9999px, 3px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+    0% { clip: rect(65px, 9999px, 100px, 0); }
+    20% { clip: rect(3px, 9999px, 50px, 0); }
+    40% { clip: rect(10px, 9999px, 90px, 0); }
+    60% { clip: rect(80px, 9999px, 20px, 0); }
+    80% { clip: rect(40px, 9999px, 70px, 0); }
+    100% { clip: rect(20px, 9999px, 10px, 0); }
+}
+
+/* --- CHAOS MODE --- */
+.chaos-mode {
+    animation: chaos-spin 10s ease-in-out infinite alternate, invert 2s step-end infinite;
+}
+
+.chaos-mode #system-container {
+    color: var(--alert-color);
+    text-shadow: 0 0 10px var(--alert-color), 0 0 20px var(--alert-color);
+}
+
+.chaos-mode .glitch-text::before { text-shadow: 4px 0 #0f0; }
+.chaos-mode .glitch-text::after { text-shadow: -4px 0 #f0f; }
+
+@keyframes chaos-spin {
+    0% { transform: rotate3d(0, 0, 0, 0deg) scale(1); filter: hue-rotate(0deg); }
+    25% { transform: rotate3d(1, 0.5, 0.2, 15deg) scale(1.1); filter: hue-rotate(90deg); }
+    50% { transform: rotate3d(-0.5, 1, -0.5, -20deg) scale(0.9); filter: hue-rotate(180deg); }
+    75% { transform: rotate3d(0.2, -1, 1, 25deg) scale(1.2); filter: hue-rotate(270deg); }
+    100% { transform: rotate3d(0, 0, 1, -10deg) scale(1); filter: hue-rotate(360deg); }
+}
+
+@keyframes invert {
+    0%, 100% { filter: invert(0); }
+    50% { filter: invert(1); }
+}
